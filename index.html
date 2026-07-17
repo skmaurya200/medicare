@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CuraCare — Medicines &amp; Wellness, Delivered</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --header-offset:170px;
+  --teal-900:#003b33;
+  --teal-700:#00796b;
+  --teal-500:#2f9c8d;
+  --sky-100:#e7f2f0;
+  --cream:#fbfdfc;
+  --coral:#ef5350;
+  --coral-dark:#c62828;
+  --ink:#1f2a24;
+  --ink-soft:#5b6b63;
+  --line:#dbe4de;
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --shadow-soft:0 10px 30px rgba(0,59,51,0.08);
+  --shadow-strong:0 20px 50px rgba(0,59,51,0.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+section[id],header[id]{scroll-margin-top:var(--header-offset);}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;}
+h1,h2,h3,h4,.display-font{font-family:'Fraunces',serif;color:var(--teal-900);}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-dark);font-weight:600;}
+a{text-decoration:none;}
+.btn{border-radius:100px;font-weight:500;padding:.65rem 1.6rem;letter-spacing:.01em;}
+.btn-teal{background:var(--teal-700);color:#fff;border:1px solid var(--teal-700);}
+.btn-teal:hover{background:var(--teal-900);border-color:var(--teal-900);color:#fff;}
+.btn-outline-teal{background:transparent;color:var(--teal-700);border:1px solid var(--teal-700);}
+.btn-outline-teal:hover{background:var(--teal-700);color:#fff;}
+.btn-coral{background:var(--coral);color:#fff;border:1px solid var(--coral);}
+.btn-coral:hover{background:var(--coral-dark);border-color:var(--coral-dark);color:#fff;}
+.btn-outline-light-custom{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(4px);}
+.btn-outline-light-custom:hover{background:#fff;color:var(--teal-900);}
+.text-coral{color:var(--coral-dark)!important;}
+.section-pad{padding:5.5rem 0;}
+@media (max-width:768px){.section-pad{padding:3.25rem 0;}}
+
+/* ---------- NAV ---------- */
+.navbar{background:rgba(251,253,252,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:.85rem;padding-bottom:.85rem;transition:box-shadow .3s ease;}
+.navbar.scrolled{box-shadow:0 6px 20px rgba(0,59,51,0.08);}
+.navbar-brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;color:var(--teal-900)!important;display:flex;align-items:center;gap:.5rem;}
+.navbar-brand i{color:var(--coral);}
+.nav-link{font-size:.92rem;font-weight:500;color:var(--ink)!important;position:relative;margin:0 .55rem;padding:.4rem 0!important;}
+.nav-link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--coral);transition:width .25s ease;}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.icon-btn{background:none;border:none;color:var(--teal-900);font-size:1.15rem;position:relative;padding:.3rem .5rem;}
+.icon-btn .badge{position:absolute;top:-2px;right:-2px;background:var(--coral);font-size:.62rem;padding:.22em .4em;border-radius:50px;}
+.search-wrap{position:relative;flex-grow:1;}
+.search-wrap input{width:100%;border-radius:100px;border:1px solid var(--line);padding:.55rem 1rem .55rem 2.4rem;font-size:.88rem;background:var(--sky-100);}
+.search-wrap input:focus{outline:none;border-color:var(--teal-500);box-shadow:0 0 0 3px rgba(0,121,107,.12);}
+.search-wrap i{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--ink-soft);}
+.search-wrap-desktop{max-width:280px;}
+.rx-pill-nav{font-size:.75rem;background:var(--teal-900);color:#fff;padding:.35rem .8rem;border-radius:100px;display:inline-flex;align-items:center;gap:.35rem;}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:7.5rem 0 5rem;overflow:hidden;background:linear-gradient(120deg,var(--teal-900) 0%,var(--teal-700) 52%,var(--teal-500) 100%);}
+.hero-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;}
+.hero-bg-art{position:absolute;inset:0;z-index:1;opacity:1;pointer-events:none;}
+.hero-bg-art svg{width:100%;height:100%;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,59,51,.92) 0%,rgba(0,79,68,.72) 48%,rgba(47,156,141,.48) 100%);z-index:2;}
+.hero .container{position:relative;z-index:3;}
+.hero h1{font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.08;font-weight:600;color:#fff;}
+.hero .lede{color:#dcece7;font-size:1.08rem;max-width:500px;}
+.hero .eyebrow{color:#ffd0cc;}
+.hero-search{background:#fff;border-radius:100px;padding:.4rem;display:flex;align-items:center;gap:.4rem;max-width:520px;box-shadow:var(--shadow-strong);margin-top:1.6rem;}
+.hero-search input{border:none;background:none;flex-grow:1;padding:.5rem 0 .5rem .9rem;font-size:.92rem;}
+.hero-search input:focus{outline:none;}
+.hero-search button{white-space:nowrap;}
+.hero-stats{display:flex;gap:2.1rem;margin-top:2rem;flex-wrap:wrap;}
+.hero-stats .num{font-family:'Fraunces',serif;font-size:1.5rem;color:#fff;font-weight:600;}
+.hero-stats .lbl{font-size:.74rem;color:#bfe0d8;text-transform:uppercase;letter-spacing:.08em;}
+.hero-cards{position:relative;height:420px;}
+.float-card{position:absolute;background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-strong);padding:.85rem 1.1rem;font-size:.82rem;display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);}
+.float-card i{color:var(--teal-700);font-size:1.25rem;}
+.float-card.c1{top:4%;left:2%;}
+.float-card.c2{bottom:22%;right:0;}
+.float-card.c3{bottom:2%;left:14%;}
+.rx-badge-hero{position:absolute;top:38%;right:8%;background:var(--coral);color:#fff;width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;box-shadow:var(--shadow-strong);text-align:center;line-height:1.2;}
+.rx-badge-hero i{font-size:1.5rem;margin-bottom:.15rem;}
+@media (max-width:991px){.hero-cards{display:none;}}
+
+/* ---------- MARQUEE ---------- */
+.marquee-strip{background:var(--teal-900);color:var(--sky-100);padding:.7rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;padding-left:100%;animation:scroll-left 26s linear infinite;}
+.marquee-track span{margin:0 2rem;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;}
+.marquee-track span i{color:var(--coral);margin-right:.5rem;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+.section-head{max-width:560px;margin-bottom:2.6rem;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+
+.cat-pills{display:flex;flex-wrap:wrap;gap:.6rem;}
+.cat-pill{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:100px;padding:.5rem 1.15rem;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .2s ease;}
+.cat-pill:hover{border-color:var(--teal-700);}
+.cat-pill.active{background:var(--teal-700);border-color:var(--teal-700);color:#fff;}
+
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;}
+.result-count{font-size:.85rem;color:var(--ink-soft);}
+.form-select-sm-custom{border-radius:100px;border:1px solid var(--line);font-size:.85rem;padding:.45rem 2rem .45rem 1rem;}
+
+.product-card{background:#fff;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);height:100%;transition:transform .35s ease, box-shadow .35s ease;}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-strong);}
+.product-media{position:relative;height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.product-media::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,var(--tile-a,#e7f2f0),var(--tile-b,#c3ded8));transition:filter .4s ease;}
+.product-media::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(239,83,80,0),rgba(239,83,80,0));transition:background .5s ease;}
+.product-card:hover .product-media::after{background:linear-gradient(200deg,rgba(239,83,80,.16),rgba(0,121,107,.05));}
+.product-media i{position:relative;font-size:3.2rem;color:rgba(0,59,51,.35);z-index:1;}
+.product-tag{position:absolute;top:.8rem;left:.8rem;background:var(--coral);color:#fff;font-size:.66rem;padding:.28em .68em;border-radius:100px;letter-spacing:.03em;z-index:2;}
+.rx-tag{position:absolute;top:.8rem;left:.8rem;background:var(--teal-900);color:#fff;font-size:.64rem;padding:.28em .68em;border-radius:100px;letter-spacing:.03em;z-index:2;display:flex;align-items:center;gap:.25rem;}
+.wish-btn{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:50%;background:#fff;border:none;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);z-index:2;transition:all .2s ease;}
+.wish-btn.active,.wish-btn:hover{color:#e0435a;}
+.quick-btn{position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);background:var(--teal-900);color:#fff;border:none;padding:.5rem 1.1rem;border-radius:100px;font-size:.78rem;white-space:nowrap;z-index:2;transition:bottom .3s ease;}
+.product-card:hover .quick-btn{bottom:12px;}
+.product-body{padding:1.05rem 1.15rem 1.25rem;}
+.product-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--teal-500);font-weight:600;}
+.product-name{font-family:'Fraunces',serif;font-size:1.05rem;margin:.2rem 0 .3rem;color:var(--ink);}
+.product-rating{font-size:.75rem;color:var(--coral-dark);margin-bottom:.5rem;}
+.product-rating .muted{color:var(--ink-soft);}
+.product-foot{display:flex;justify-content:space-between;align-items:center;}
+.product-price{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;color:var(--teal-900);}
+.product-price .old{font-family:'Poppins',sans-serif;font-size:.76rem;color:var(--ink-soft);text-decoration:line-through;margin-right:.3rem;font-weight:400;}
+.add-btn{width:40px;height:40px;border-radius:50%;background:var(--sky-100);border:1px solid var(--line);color:var(--teal-900);display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
+.add-btn:hover{background:var(--teal-700);color:#fff;border-color:var(--teal-700);}
+
+/* infinite scroll */
+#scrollSentinel{height:1px;}
+.loader-row{display:flex;justify-content:center;align-items:center;gap:.6rem;padding:2rem 0;color:var(--ink-soft);font-size:.9rem;}
+.spinner-pill{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--teal-700);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.end-msg{text-align:center;padding:1.5rem 0;color:var(--ink-soft);font-size:.88rem;}
+
+.promo-banner{border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--teal-900),var(--teal-700));color:#fff;padding:3rem;position:relative;overflow:hidden;}
+.promo-banner::before{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06);}
+
+.process-item{text-align:center;padding:1.5rem 1rem;}
+.process-num{width:56px;height:56px;border-radius:50%;background:var(--sky-100);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Fraunces',serif;font-weight:600;color:var(--teal-700);font-size:1.15rem;border:1px solid var(--line);}
+
+.testi-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:2rem;height:100%;}
+.testi-stars{color:var(--coral);font-size:.85rem;margin-bottom:.8rem;}
+.testi-quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--ink);}
+.testi-person{display:flex;align-items:center;gap:.7rem;margin-top:1.2rem;}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--teal-700);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-family:'Fraunces',serif;}
+
+.newsletter{background:var(--sky-100);border-radius:var(--radius-lg);padding:3.2rem;text-align:center;}
+.newsletter form{max-width:460px;margin:1.4rem auto 0;}
+.newsletter .form-control{border-radius:100px 0 0 100px;border:1px solid var(--line);padding:.75rem 1.2rem;}
+.newsletter .btn{border-radius:0 100px 100px 0;}
+
+footer{background:var(--teal-900);color:#cfe4de;}
+footer h6{color:#fff;font-family:'Fraunces',serif;font-size:1.05rem;margin-bottom:1.1rem;}
+footer a{color:#a9c7bf;font-size:.88rem;display:block;margin-bottom:.55rem;}
+footer a:hover{color:#fff;}
+.footer-disclaimer{background:rgba(0,0,0,.15);border-radius:var(--radius-md);padding:1rem 1.3rem;font-size:.8rem;color:#bcd6cf;margin-top:1rem;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:1.2rem 0;font-size:.8rem;color:#9db8b0;}
+.social-circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#fff;margin-right:.5rem;}
+.social-circle:hover{background:var(--coral);}
+
+.offcanvas-cart{width:420px!important;max-width:92vw;}
+.cart-item{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px solid var(--line);}
+.cart-thumb{width:64px;height:64px;border-radius:var(--radius-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:rgba(0,59,51,.4);font-size:1.4rem;}
+.qty-control{display:flex;align-items:center;border:1px solid var(--line);border-radius:100px;width:fit-content;}
+.qty-control button{width:26px;height:26px;border:none;background:none;color:var(--teal-900);font-weight:600;}
+.qty-control span{width:24px;text-align:center;font-size:.85rem;}
+.cart-remove{color:var(--ink-soft);background:none;border:none;font-size:.95rem;}
+.cart-remove:hover{color:#e0435a;}
+
+.qv-media{height:100%;min-height:300px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;}
+.qv-media i{font-size:5rem;color:rgba(0,59,51,.35);}
+.qv-media svg{width:65%;height:65%;}
+.qty-selector{display:flex;align-items:center;border:1px solid var(--line);border-radius:100px;width:fit-content;}
+.qty-selector button{width:38px;height:38px;border:none;background:none;color:var(--teal-900);font-size:1.1rem;}
+.qty-selector span{width:34px;text-align:center;}
+.rx-note{background:#fff4f3;border:1px solid #ffd2cf;color:var(--coral-dark);border-radius:var(--radius-sm);padding:.6rem .9rem;font-size:.8rem;display:flex;align-items:center;gap:.5rem;}
+
+.upload-drop{border:2px dashed var(--line);border-radius:var(--radius-md);padding:2.2rem 1rem;text-align:center;color:var(--ink-soft);cursor:pointer;transition:border-color .2s ease, background .2s ease;}
+.upload-drop:hover{border-color:var(--teal-500);background:var(--sky-100);}
+.upload-drop i{font-size:2.2rem;color:var(--teal-700);}
+
+.toast-cart{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--teal-900);color:#fff;padding:.9rem 1.3rem;border-radius:var(--radius-md);box-shadow:var(--shadow-strong);display:flex;align-items:center;gap:.7rem;z-index:2000;transform:translateY(30px);opacity:0;pointer-events:none;transition:all .35s ease;font-size:.88rem;max-width:90vw;}
+.toast-cart.show{transform:translateY(0);opacity:1;}
+.toast-cart i{color:var(--coral);font-size:1.2rem;}
+
+.back-to-top{position:fixed;bottom:1.5rem;left:1.5rem;width:44px;height:44px;border-radius:50%;background:var(--teal-700);color:#fff;display:flex;align-items:center;justify-content:center;border:none;box-shadow:var(--shadow-soft);opacity:0;pointer-events:none;transition:all .3s ease;z-index:1500;}
+.back-to-top.show{opacity:1;pointer-events:auto;}
+::selection{background:var(--coral);color:#fff;}
+.reveal{opacity:0;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;}}
+
+@media (max-width:575px){
+  .hero{padding:6.5rem 0 3rem;}
+  .hero-search{flex-wrap:wrap;border-radius:20px;padding:.6rem;}
+  .hero-search input{flex-basis:100%;padding:.5rem .3rem;}
+  .hero-search button{width:100%;margin-top:.4rem;}
+  .promo-banner{padding:2rem 1.4rem;text-align:center;}
+  .promo-banner .text-lg-end{text-align:center!important;}
+  .newsletter{padding:2.2rem 1.3rem;}
+}
+
+/* ---------- PRODUCT IMAGE ILLUSTRATION ---------- */
+.product-media svg{position:relative;width:78%;height:78%;z-index:1;}
+
+/* ---------- VIDEO SECTION ---------- */
+.video-section{background:var(--sky-100);}
+.video-content .eyebrow{color:var(--coral-dark);}
+.video-tips{list-style:none;padding:0;margin:1.4rem 0;}
+.video-tips li{display:flex;align-items:flex-start;gap:.7rem;margin-bottom:.85rem;font-size:.92rem;color:var(--ink);}
+.video-tips li i{color:var(--teal-700);font-size:1.1rem;margin-top:.1rem;}
+.video-frame-wrap{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-strong);border:6px solid #fff;aspect-ratio:16/9;background:#000;}
+.video-frame-wrap video{width:100%;height:100%;object-fit:cover;display:block;}
+.video-badge{position:absolute;top:-16px;left:-16px;background:var(--coral);color:#fff;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--shadow-strong);z-index:2;}
+
+/* ---------- HEALTH BLOG ---------- */
+.blog-section{background:#fff;}
+.blog-card{height:100%;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;background:var(--cream);transition:transform .3s ease,box-shadow .3s ease;}
+.blog-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-strong);}
+.blog-art{height:205px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.blog-art::before,.blog-art::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.35);}
+.blog-art::before{width:150px;height:150px;right:-35px;top:-45px;}.blog-art::after{width:90px;height:90px;left:-20px;bottom:-30px;}
+.blog-art i{font-size:4.2rem;color:var(--teal-900);opacity:.75;position:relative;z-index:1;}
+.blog-category{position:absolute;left:1rem;top:1rem;background:#fff;color:var(--teal-700);border-radius:100px;padding:.32rem .75rem;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;z-index:2;}
+.blog-body{padding:1.35rem;}.blog-meta{font-size:.72rem;color:var(--ink-soft);display:flex;gap:1rem;margin-bottom:.7rem;}.blog-title{font-size:1.25rem;line-height:1.3;margin-bottom:.65rem;}.blog-excerpt{font-size:.84rem;color:var(--ink-soft);line-height:1.7;}
+.blog-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--teal-700);font-size:.82rem;font-weight:600;}.blog-link i{transition:transform .2s ease;}.blog-link:hover{color:var(--coral-dark);}.blog-link:hover i{transform:translateX(4px);}
+@media(max-width:575px){.blog-art{height:175px;}.blog-body{padding:1.1rem;}}
+
+/* ---------- CHECKOUT PAGE ---------- */
+.checkout-page{position:fixed;inset:0;background:var(--cream);z-index:2050;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .25s ease,transform .25s ease,visibility .25s;}
+.checkout-page.show{visibility:visible;opacity:1;transform:none;} body.checkout-open{overflow:hidden;}
+.checkout-top{position:sticky;top:0;z-index:5;background:var(--teal-900);color:#fff;padding:1rem 0;box-shadow:0 8px 24px rgba(0,59,51,.16);}
+.checkout-brand{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:.5rem;}
+.checkout-back{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:100px;padding:.45rem 1rem;font-size:.85rem;}
+.checkout-main{padding:2.5rem 0 4rem;}.checkout-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.35rem;height:100%;box-shadow:var(--shadow-soft);}
+.checkout-panel-title{display:flex;align-items:center;gap:.6rem;font-family:'Fraunces',serif;color:var(--teal-900);font-size:1.25rem;margin-bottom:1.2rem;}.checkout-panel-title i{width:34px;height:34px;border-radius:50%;background:var(--sky-100);display:inline-flex;align-items:center;justify-content:center;color:var(--teal-700);font-size:1rem;}
+.checkout-form .form-label{font-size:.76rem;font-weight:600;color:var(--ink-soft);margin-bottom:.35rem;}.checkout-form .form-control{border:1px solid var(--line);border-radius:10px;padding:.68rem .75rem;font-size:.86rem;}.checkout-form .form-control:focus{border-color:var(--teal-500);box-shadow:0 0 0 3px rgba(0,121,107,.12);}
+.checkout-product{display:flex;gap:.75rem;padding:.85rem 0;border-bottom:1px solid var(--line);}.checkout-product:last-child{border-bottom:0;}.checkout-product-thumb{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}.checkout-product-thumb svg{width:78%;height:78%;}
+.checkout-summary{background:var(--sky-100);border-radius:var(--radius-md);padding:1rem;margin-top:1rem;font-size:.87rem;}.checkout-card-preview{background:linear-gradient(135deg,var(--teal-900),var(--teal-700));color:#fff;border-radius:16px;padding:1.2rem;min-height:150px;margin-bottom:1.2rem;box-shadow:0 15px 30px rgba(0,59,51,.2);}.checkout-card-number{font-size:1.05rem;letter-spacing:.12em;margin:1.25rem 0 .9rem;}.secure-note{font-size:.74rem;color:var(--ink-soft);display:flex;gap:.45rem;align-items:flex-start;margin-top:1rem;}
+.order-success{max-width:620px;margin:5rem auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:3rem 2rem;box-shadow:var(--shadow-strong);}.order-success-icon{width:82px;height:82px;border-radius:50%;background:var(--sky-100);color:var(--teal-700);display:flex;align-items:center;justify-content:center;font-size:2.6rem;margin:0 auto 1.3rem;}
+@media (max-width:991px){.checkout-main{padding-top:1.5rem;}.checkout-panel{height:auto;}.checkout-payment-col{order:3;}}
+@media (max-width:575px){.checkout-top{padding:.75rem 0;}.checkout-brand{font-size:1.2rem;}.checkout-back{padding:.4rem .7rem;}.checkout-main{padding:1rem 0 2rem;}.checkout-panel{padding:1rem;border-radius:16px;}.order-success{margin:2rem auto;padding:2rem 1.1rem;}}
+
+/* ---------- AUTH MODAL ---------- */
+#authModal .modal-content{border-radius:var(--radius-lg);border:none;overflow:hidden;}
+.auth-tabs{display:flex;background:var(--sky-100);border-radius:100px;padding:.3rem;position:relative;margin-bottom:1.6rem;}
+.auth-tab-indicator{position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc(50% - .3rem);background:var(--teal-700);border-radius:100px;z-index:0;}
+.auth-tab-btn{flex:1;border:none;background:none;padding:.6rem 1rem;font-size:.9rem;font-weight:500;color:var(--ink);position:relative;z-index:1;border-radius:100px;transition:color .25s ease;}
+.auth-tab-btn.active{color:#fff;}
+.auth-panels{position:relative;overflow:hidden;}
+.auth-panel{width:100%;}
+.auth-panel .form-label{font-size:.82rem;font-weight:500;color:var(--ink-soft);}
+.auth-panel .form-control{border-radius:var(--radius-sm);border:1px solid var(--line);padding:.65rem .9rem;font-size:.9rem;}
+.auth-panel .form-control:focus{outline:none;border-color:var(--teal-500);box-shadow:0 0 0 3px rgba(0,121,107,.12);}
+.auth-icon-header{width:56px;height:56px;border-radius:50%;background:var(--sky-100);display:flex;align-items:center;justify-content:center;color:var(--teal-700);font-size:1.5rem;margin-bottom:1rem;}
+.auth-switch-link{color:var(--teal-700);font-weight:500;cursor:pointer;}
+.auth-switch-link:hover{text-decoration:underline;}
+.social-auth-btn{border:1px solid var(--line);background:#fff;border-radius:var(--radius-sm);padding:.6rem;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:.5rem;color:var(--ink);}
+.social-auth-btn:hover{background:var(--sky-100);}
+
+/* ---------- NEW 3-TIER HEADER ---------- */
+.site-header{z-index:1035;box-shadow:0 0 0 rgba(0,0,0,0);}
+.site-header.scrolled{box-shadow:0 8px 24px rgba(0,59,51,.18);}
+
+.topbar{background:var(--teal-900);color:#bcd9d1;font-size:.76rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;transition:max-height .3s ease, opacity .3s ease, padding .3s ease;max-height:40px;}
+.site-header.compact .topbar{max-height:0;opacity:0;padding-top:0;padding-bottom:0;border-bottom:none;}
+.topbar-item{display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+.topbar-item i{font-size:.85rem;}
+.topbar-link{color:#fff;text-decoration:underline;margin-left:.25rem;}
+.topbar-link:hover{color:#8fe3c7;}
+
+.main-header{background:var(--teal-900);}
+.header-brand{display:flex;align-items:center;gap:.55rem;color:#fff!important;flex-shrink:0;}
+.header-brand i{font-size:1.9rem;color:#8fe3c7;}
+.brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.45rem;color:#fff;line-height:1.1;}
+.brand-tag{font-size:.66rem;color:#a9d6c9;letter-spacing:.02em;}
+
+.header-search{background:#fff;border-radius:8px;overflow:hidden;align-items:stretch;max-width:620px;}
+.header-search .cat-select{border:none;background:#f2f6f4;font-size:.8rem;padding:0 .7rem;color:var(--ink);border-right:1px solid var(--line);max-width:170px;}
+.header-search .cat-select:focus{outline:none;}
+.header-search input{border:none;flex-grow:1;padding:.65rem 1rem;font-size:.87rem;min-width:0;}
+.header-search input:focus{outline:none;box-shadow:none;}
+.header-search .search-submit-btn{background:var(--coral);border:none;color:#fff;padding:0 1.3rem;font-size:1.05rem;flex-shrink:0;}
+.header-search .search-submit-btn:hover{background:var(--coral-dark);}
+
+.header-account-btn,.header-cart-btn,.header-wish-btn{background:none;border:none;color:#fff;display:flex;align-items:center;gap:.5rem;text-align:left;white-space:nowrap;}
+.header-account-btn i{font-size:1.35rem;color:#dff2ec;}
+.header-cart-btn .cart-icon-wrap i{font-size:1.5rem;color:#dff2ec;}
+.small-label{font-size:.78rem;color:#fff;font-weight:500;line-height:1.2;}
+.small-sub{font-size:.71rem;color:#a9d6c9;}
+.cart-icon-wrap{position:relative;}
+.cart-icon-wrap .cart-badge{position:absolute;top:-9px;right:-11px;background:var(--coral);color:#fff;font-size:.62rem;min-width:17px;height:17px;padding:0 3px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.header-wish-btn{position:relative;padding:.3rem;}
+.header-wish-btn i{font-size:1.3rem;color:#dff2ec;}
+.header-wish-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--coral);font-size:.6rem;padding:.2em .4em;border-radius:50%;}
+
+.cat-nav{background:var(--teal-700);}
+.cat-nav-inner{display:flex;align-items:center;gap:1.6rem;padding:.55rem 0;flex-wrap:wrap;}
+.all-cat-btn{background:rgba(255,255,255,.14);border:none;color:#fff;font-size:.84rem;padding:.4rem .9rem;border-radius:6px;display:flex;align-items:center;gap:.4rem;white-space:nowrap;transition:background .2s ease;}
+.all-cat-btn:hover{background:rgba(255,255,255,.24);}
+.cat-nav-link{color:#e7f5f0;font-size:.85rem;font-weight:500;position:relative;padding:.3rem 0;white-space:nowrap;}
+.cat-nav-link:hover,.cat-nav-link.active{color:#fff;}
+.cat-nav-link .tag-new,.cat-nav-link .tag-hot{font-size:.6rem;background:var(--coral);color:#fff;padding:.1em .4em;border-radius:4px;margin-left:.3rem;vertical-align:middle;}
+.cat-nav-link .tag-new{background:#43a047;}
+
+.mobile-header-menu{background:var(--teal-900);border-top:1px solid rgba(255,255,255,.1);}
+.mobile-header-menu .cat-nav-link{display:block;color:#fff;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.mobile-header-menu .header-account-btn .small-sub{color:#a9d6c9;}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header fixed-top" id="mainNav">
+
+  <!-- Tier 1: Utility bar -->
+  <div class="topbar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="topbar-item"><i class="bi bi-geo-alt"></i>Delivering to: <strong>110001</strong><a href="#" class="topbar-link">Change</a></div>
+      <div class="topbar-item"><i class="bi bi-truck"></i>Free delivery on orders above $499</div>
+      <div class="d-flex gap-3">
+        <div class="topbar-item"><i class="bi bi-clock-history"></i>24/7 Customer Support</div>
+        <div class="topbar-item"><i class="bi bi-telephone-fill"></i>+91 1800-123-4567</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Main header -->
+  <div class="main-header">
+    <div class="container d-flex align-items-center gap-3 py-2">
+      <a class="header-brand" href="#top">
+        <i class="bi bi-capsule"></i>
+        <div>
+          <div class="brand-name">CuraCare</div>
+          <div class="brand-tag">Your Health, Our Priority</div>
+        </div>
+      </a>
+
+      <div class="header-search flex-grow-1 d-none d-lg-flex">
+        <select class="cat-select" id="headerCatSelect">
+          <option value="all">All Categories</option>
+          <option value="painrelief">Pain Relief</option>
+          <option value="vitamins">Vitamins &amp; Supplements</option>
+          <option value="personalcare">Personal Care</option>
+          <option value="babycare">Baby Care</option>
+          <option value="devices">Health Devices</option>
+          <option value="ayurvedic">Ayurvedic</option>
+          <option value="prescription">Prescription (Rx)</option>
+        </select>
+        <input type="text" class="search-input" placeholder="Search for medicines, health products...">
+        <button class="search-submit-btn" id="headerSearchBtn"><i class="bi bi-search"></i></button>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <button class="header-wish-btn d-none d-md-flex" id="wishNavBtn"><i class="bi bi-heart"></i><span class="badge" id="wishCount">0</span></button>
+        <button class="header-account-btn d-none d-md-flex" id="loginNavBtn" data-bs-toggle="modal" data-bs-target="#authModal">
+          <i class="bi bi-person"></i>
+          <div>
+            <div class="small-label">Login / Register</div>
+            <div class="small-sub">My Account <i class="bi bi-caret-down-fill" style="font-size:.6rem;"></i></div>
+          </div>
+        </button>
+        <button class="header-cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+          <span class="cart-icon-wrap"><i class="bi bi-cart3"></i><span class="cart-badge" id="cartCount">0</span></span>
+          <div class="d-none d-sm-block">
+            <div class="small-label" id="headerCartTotal">$0.00</div>
+            <div class="small-sub">My Cart</div>
+          </div>
+        </button>
+        <button class="navbar-toggler border-0 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <i class="bi bi-list fs-2 text-white"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 3: Category nav -->
+  <div class="cat-nav d-none d-lg-block">
+    <div class="container cat-nav-inner">
+      <button class="all-cat-btn"><i class="bi bi-list"></i>All Categories</button>
+      <a class="cat-nav-link active" href="#top">Home</a>
+      <a class="cat-nav-link" href="#shop" data-cat="all">Medicines</a>
+      <a class="cat-nav-link" href="#shop" data-cat="vitamins">Health Products</a>
+      <a class="cat-nav-link" href="#learn">Lab Tests</a>
+      <a class="cat-nav-link" href="#shop" data-cat="personalcare">Personal Care</a>
+      <a class="cat-nav-link" href="#promo">Health Offers<span class="tag-new">NEW</span></a>
+      <a class="cat-nav-link" href="#shop" data-cat="prescription">Prescription<span class="tag-hot">HOT</span></a>
+      <a class="cat-nav-link" href="#contact">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Mobile collapse menu -->
+  <div class="collapse mobile-header-menu d-lg-none" id="navMenu">
+    <div class="container py-3">
+      <div class="search-wrap my-2">
+        <i class="bi bi-search"></i>
+        <input type="text" class="form-control search-input" placeholder="Search medicines...">
+      </div>
+      <a class="cat-nav-link" href="#top">Home</a>
+      <a class="cat-nav-link" href="#shop" data-cat="all">Medicines</a>
+      <a class="cat-nav-link" href="#shop" data-cat="vitamins">Health Products</a>
+      <a class="cat-nav-link" href="#learn">Lab Tests</a>
+      <a class="cat-nav-link" href="#shop" data-cat="personalcare">Personal Care</a>
+      <a class="cat-nav-link" href="#promo">Health Offers<span class="tag-new">NEW</span></a>
+      <a class="cat-nav-link" href="#shop" data-cat="prescription">Prescription<span class="tag-hot">HOT</span></a>
+      <a class="cat-nav-link" href="#contact">Contact Us</a>
+      <a class="cat-nav-link" href="#" data-bs-toggle="modal" data-bs-target="#uploadRxModal">Upload Prescription</a>
+      <div class="d-flex align-items-center gap-3 mt-3 pt-3 border-top border-light border-opacity-25">
+        <button class="header-account-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+          <i class="bi bi-person"></i>
+          <div><div class="small-label">Login / Register</div><div class="small-sub">My Account</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="Hero_bg_video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-bg-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="capFill1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity=".04"/>
+        </linearGradient>
+      </defs>
+      <circle cx="1180" cy="140" r="230" fill="url(#capFill1)"/>
+      <circle cx="120" cy="620" r="180" fill="url(#capFill1)"/>
+      <circle cx="700" cy="60" r="120" fill="url(#capFill1)"/>
+      <!-- scattered capsules -->
+      <g fill="#ffffff" opacity=".10">
+        <rect x="980" y="220" width="120" height="52" rx="26" transform="rotate(25 1040 246)"/>
+        <rect x="1140" y="420" width="100" height="44" rx="22" transform="rotate(-15 1190 442)"/>
+        <rect x="260" y="120" width="90" height="40" rx="20" transform="rotate(40 305 140)"/>
+        <rect x="80" y="340" width="130" height="56" rx="28" transform="rotate(-30 145 368)"/>
+        <rect x="560" y="480" width="110" height="48" rx="24" transform="rotate(12 615 504)"/>
+        <rect x="1290" y="600" width="120" height="52" rx="26" transform="rotate(-10 1350 626)"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2">
+        <circle cx="400" cy="620" r="46"/>
+        <circle cx="1250" cy="240" r="30"/>
+        <path d="M330 340 L330 400 M300 370 L360 370" stroke-linecap="round" stroke-width="6"/>
+        <path d="M900 620 L900 668 M876 644 L924 644" stroke-linecap="round" stroke-width="6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <p class="eyebrow reveal" id="heroEyebrow"><i class="bi bi-lightning-charge-fill"></i> Delivered in as fast as 60 minutes</p>
+        <h1 class="reveal" id="heroTitle">Your medicine<br>cabinet, refilled<br>without the queue.</h1>
+        <p class="lede reveal" id="heroLede">Genuine medicines, health devices and daily wellness essentials from licensed pharmacies — ordered in seconds, verified by real pharmacists, delivered to your door.</p>
+        <div class="hero-search reveal" id="heroSearchBox">
+          <i class="bi bi-search ms-2" style="color:var(--ink-soft);"></i>
+          <input type="text" id="heroSearchInput" placeholder="Search for medicines, vitamins, devices...">
+          <button class="btn btn-coral" id="heroSearchBtn">Search</button>
+        </div>
+        <div class="hero-stats reveal" id="heroStats">
+          <div><div class="num">5000+</div><div class="lbl">Medicines Listed</div></div>
+          <div><div class="num">80+</div><div class="lbl">Cities Served</div></div>
+          <div><div class="num">4.8<i class="bi bi-star-fill ms-1" style="font-size:.85rem;color:var(--coral);"></i></div><div class="lbl">App Rating</div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-cards">
+          <div class="float-card c1" id="floatCard1"><i class="bi bi-truck"></i><div>Free delivery<br><strong>above $499</strong></div></div>
+          <div class="float-card c2" id="floatCard2"><i class="bi bi-patch-check"></i><div>100% genuine<br><strong>medicines</strong></div></div>
+          <div class="float-card c3" id="floatCard3"><i class="bi bi-headset"></i><div>Pharmacist support<br><strong>7am – 11pm</strong></div></div>
+          <div class="rx-badge-hero" id="rxBadge"><i class="bi bi-prescription2"></i>Upload<br>Rx</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span><i class="bi bi-patch-check-fill"></i>100% genuine medicines</span>
+    <span><i class="bi bi-truck"></i>Free delivery above $499</span>
+    <span><i class="bi bi-shield-lock"></i>Secure payments</span>
+    <span><i class="bi bi-prescription2"></i>Verified by licensed pharmacists</span>
+    <span><i class="bi bi-patch-check-fill"></i>100% genuine medicines</span>
+    <span><i class="bi bi-truck"></i>Free delivery above $499</span>
+    <span><i class="bi bi-shield-lock"></i>Secure payments</span>
+    <span><i class="bi bi-prescription2"></i>Verified by licensed pharmacists</span>
+  </div>
+</div>
+
+<!-- ================= SHOP ================= -->
+<section class="section-pad" id="shop">
+  <div class="container">
+    <div class="section-head reveal" id="shopHead">
+      <p class="eyebrow">The Pharmacy</p>
+      <h2 class="fs-1">Everything your health needs</h2>
+      <p class="text-secondary mb-0">From daily essentials to prescription medicines — search, filter, and get it delivered today.</p>
+    </div>
+
+    <div class="cat-pills mb-4 reveal" id="catPills">
+      <button class="cat-pill active" data-cat="all">All</button>
+      <button class="cat-pill" data-cat="painrelief">Pain Relief</button>
+      <button class="cat-pill" data-cat="vitamins">Vitamins &amp; Supplements</button>
+      <button class="cat-pill" data-cat="personalcare">Personal Care</button>
+      <button class="cat-pill" data-cat="babycare">Baby Care</button>
+      <button class="cat-pill" data-cat="devices">Health Devices</button>
+      <button class="cat-pill" data-cat="ayurvedic">Ayurvedic</button>
+      <button class="cat-pill" data-cat="prescription">Prescription (Rx)</button>
+    </div>
+
+    <div class="shop-toolbar reveal" id="shopToolbar">
+      <span class="result-count" id="resultCount">22 products</span>
+      <select class="form-select form-select-sm-custom" id="sortSelect" style="width:auto;">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+      </select>
+    </div>
+
+    <div class="row g-4" id="productGrid"></div>
+
+    <div id="scrollSentinel"></div>
+    <div class="loader-row d-none" id="scrollLoader"><div class="spinner-pill"></div>Loading more products...</div>
+    <div class="end-msg d-none" id="scrollEndMsg"><i class="bi bi-check2-circle me-1"></i>You've seen all matching products</div>
+    <div class="end-msg d-none" id="noResultsMsg"><i class="bi bi-emoji-frown me-1"></i>No medicines match your search</div>
+  </div>
+</section>
+
+<!-- ================= PROMO BANNER ================= -->
+<section class="container" id="promo">
+  <div class="promo-banner reveal" id="promoBanner">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <p class="eyebrow" style="color:#ffb4af;">Prescription Refill</p>
+        <h3 class="fs-2 mb-2" style="color:#fff;">Upload once, reorder every month in one tap.</h3>
+        <p class="mb-0" style="color:#cfe4de;max-width:520px;">Save your prescription securely and let our pharmacists set up hassle-free monthly refills for chronic medication.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="#" class="btn btn-coral" data-bs-toggle="modal" data-bs-target="#uploadRxModal">Upload Prescription</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section-pad" id="process">
+  <div class="container">
+    <div class="section-head center mx-auto reveal" id="processHead">
+      <p class="eyebrow">Order to Doorstep</p>
+      <h2 class="fs-1">How CuraCare works</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-lg-3 process-item reveal proc-item">
+        <div class="process-num"><i class="bi bi-search"></i></div>
+        <h6 class="fw-semibold">Search Medicine</h6>
+        <p class="text-secondary small mb-0">Find your medicine or upload a prescription photo.</p>
+      </div>
+      <div class="col-6 col-lg-3 process-item reveal proc-item">
+        <div class="process-num"><i class="bi bi-patch-check"></i></div>
+        <h6 class="fw-semibold">Pharmacist Verified</h6>
+        <p class="text-secondary small mb-0">Licensed pharmacists check every prescription order.</p>
+      </div>
+      <div class="col-6 col-lg-3 process-item reveal proc-item">
+        <div class="process-num"><i class="bi bi-box-seam"></i></div>
+        <h6 class="fw-semibold">Packed with Care</h6>
+        <p class="text-secondary small mb-0">Tamper-proof, temperature-safe packaging every time.</p>
+      </div>
+      <div class="col-6 col-lg-3 process-item reveal proc-item">
+        <div class="process-num"><i class="bi bi-truck"></i></div>
+        <h6 class="fw-semibold">Fast Delivery</h6>
+        <p class="text-secondary small mb-0">At your door in as fast as 60 minutes in select cities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIDEO / SAFETY SECTION ================= -->
+<section class="section-pad video-section" id="learn">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 video-content reveal" id="videoContentCol">
+        <p class="eyebrow">Watch &amp; Learn</p>
+        <h2 class="fs-1 mb-3">Medicine safety, explained in 60 seconds</h2>
+        <p class="text-secondary">Our in-house pharmacists put together a short guide so you always know what you're taking, why, and how to store it safely at home.</p>
+        <ul class="video-tips">
+          <li><i class="bi bi-check-circle-fill"></i><span>Always check the name, dose and expiry before taking any medicine.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i><span>Never share prescription medicines with anyone else.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i><span>Store medicines in a cool, dry place — away from children.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i><span>Ask our pharmacists anytime via chat if you're unsure.</span></li>
+        </ul>
+        <a href="#shop" class="btn btn-teal">Browse Medicines</a>
+      </div>
+      <div class="col-lg-6 reveal" id="videoFrameCol">
+        <div class="video-frame-wrap">
+          <!-- <div class="video-badge"><i class="bi bi-play-fill"></i></div> -->
+          <video autoplay muted loop playsinline preload="metadata" aria-label="Medicine safety guide"><source src="Hero_bg_video.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HEALTH BLOG ================= -->
+<section class="section-pad blog-section" id="blog">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 reveal">
+      <div class="section-head mb-0">
+        <p class="eyebrow">Health Journal</p>
+        <h2 class="fs-1 mb-2">Simple advice for healthier days</h2>
+        <p class="text-secondary mb-0">Practical, pharmacist-reviewed guidance for medicines, nutrition and everyday wellness.</p>
+      </div>
+      <a href="#blog" class="btn btn-outline-teal">View All Articles</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <article class="blog-card">
+          <div class="blog-art" style="background:linear-gradient(145deg,#dff3ed,#9dd8c8);"><span class="blog-category">Medicine Safety</span><i class="bi bi-capsule-pill"></i></div>
+          <div class="blog-body"><div class="blog-meta"><span><i class="bi bi-calendar3 me-1"></i>July 12, 2026</span><span><i class="bi bi-clock me-1"></i>5 min read</span></div><h3 class="blog-title">How to build a safer home medicine cabinet</h3><p class="blog-excerpt">Learn which medicines to keep at home, how to store them correctly and when expired products should be replaced.</p><a href="#blog" class="blog-link">Read article <i class="bi bi-arrow-right"></i></a></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <article class="blog-card">
+          <div class="blog-art" style="background:linear-gradient(145deg,#fff0dc,#f5c58e);"><span class="blog-category">Nutrition</span><i class="bi bi-apple"></i></div>
+          <div class="blog-body"><div class="blog-meta"><span><i class="bi bi-calendar3 me-1"></i>July 8, 2026</span><span><i class="bi bi-clock me-1"></i>4 min read</span></div><h3 class="blog-title">Everyday foods that naturally support immunity</h3><p class="blog-excerpt">A practical guide to balanced meals, essential nutrients and simple habits that help support your immune system.</p><a href="#blog" class="blog-link">Read article <i class="bi bi-arrow-right"></i></a></div>
+        </article>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <article class="blog-card">
+          <div class="blog-art" style="background:linear-gradient(145deg,#e8e6f8,#bcb5e8);"><span class="blog-category">Wellness</span><i class="bi bi-moon-stars"></i></div>
+          <div class="blog-body"><div class="blog-meta"><span><i class="bi bi-calendar3 me-1"></i>July 3, 2026</span><span><i class="bi bi-clock me-1"></i>6 min read</span></div><h3 class="blog-title">A pharmacist's guide to better sleep habits</h3><p class="blog-excerpt">Understand common sleep disruptors and build a calming evening routine before considering over-the-counter aids.</p><a href="#blog" class="blog-link">Read article <i class="bi bi-arrow-right"></i></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section-pad" id="reviews" style="background:var(--sky-100);">
+  <div class="container">
+    <div class="section-head center mx-auto reveal" id="reviewHead">
+      <p class="eyebrow">Trusted By Many</p>
+      <h2 class="fs-1">Care that reaches on time</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal testi-item">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-quote">"Uploaded my mother's prescription and it was verified within the hour. Delivery was quicker than I expected."</p>
+          <div class="testi-person"><div class="testi-avatar">R</div><div><div class="fw-semibold small">Riya Sharma</div><div class="text-secondary" style="font-size:.75rem;">Verified Buyer</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal testi-item">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testi-quote">"Their BP monitor arrived well packed with a real invoice. Monthly vitamin reorder is now on autopilot."</p>
+          <div class="testi-person"><div class="testi-avatar">A</div><div><div class="fw-semibold small">Aman Verma</div><div class="text-secondary" style="font-size:.75rem;">Verified Buyer</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal testi-item">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="testi-quote">"Customer support actually picked up and helped me sort a refill issue in minutes. Rare these days."</p>
+          <div class="testi-person"><div class="testi-avatar">S</div><div><div class="fw-semibold small">Sneha Kapoor</div><div class="text-secondary" style="font-size:.75rem;">Verified Buyer</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="section-pad">
+  <div class="container">
+    <div class="newsletter reveal" id="newsletterBox">
+      <p class="eyebrow">Health Tips &amp; Offers</p>
+      <h2 class="fs-2">Get 10% off your first order</h2>
+      <p class="text-secondary mb-0">Medicine reminders, seasonal health tips and early access to offers — no spam.</p>
+      <form id="newsletterForm">
+        <div class="d-flex">
+          <input type="email" class="form-control" placeholder="you@email.com" required>
+          <button type="submit" class="btn btn-teal">Subscribe</button>
+        </div>
+        <div class="small mt-2" id="newsletterMsg" style="min-height:1.2em;color:var(--teal-700);"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="container section-pad pb-4 reveal" id="footerReveal">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="navbar-brand mb-3 d-inline-flex" style="color:#fff!important;" href="#top"><i class="bi bi-capsule"></i>CuraCare</a>
+        <p class="small" style="color:#a9c7bf;max-width:320px;">Licensed online pharmacy delivering genuine medicines, health devices and wellness essentials, verified by real pharmacists.</p>
+        <div class="d-flex mt-3">
+          <a href="#" class="social-circle"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-circle"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-circle"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-circle"><i class="bi bi-linkedin"></i></a>
+        </div>
+        <div class="footer-disclaimer">
+          <i class="bi bi-info-circle me-1"></i>Prescription medicines are dispensed only against a valid prescription verified by our licensed pharmacists. Always consult a doctor before starting any medication.
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Shop</h6>
+        <a href="#shop">Pain Relief</a>
+        <a href="#shop">Vitamins</a>
+        <a href="#shop">Baby Care</a>
+        <a href="#shop">Health Devices</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <a href="#process">How it Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#">Pharmacist Network</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Support</h6>
+        <a href="#">Track Order</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Contact</h6>
+        <a href="tel:+911234567890"><i class="bi bi-telephone me-1"></i>+91 12345 67890</a>
+        <a href="mailto:care@curacare.co"><i class="bi bi-envelope me-1"></i>care@curacare.co</a>
+        <a href="#"><i class="bi bi-geo-alt me-1"></i>Lucknow, India</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 CuraCare Health Pvt. Ltd. All rights reserved.</span>
+      <span>Licensed online pharmacy · Reg. No. CC-2026-0192</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART OFFCANVAS ================= -->
+<div class="offcanvas offcanvas-end offcanvas-cart" tabindex="-1" id="cartCanvas">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title display-font">Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItemsWrap" class="flex-grow-1"></div>
+    <div id="cartEmptyState" class="text-center py-5 text-secondary d-none">
+      <i class="bi bi-bag fs-1 mb-3 d-block"></i>
+      Your cart is empty. Time to restock.
+    </div>
+    <div id="cartRxNote" class="rx-note mb-2 d-none"><i class="bi bi-prescription2"></i>Some items need a valid prescription. Upload it at checkout.</div>
+    <div class="border-top pt-3 mt-2">
+      <div class="d-flex justify-content-between mb-1"><span class="text-secondary">Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <div class="d-flex justify-content-between mb-3"><span class="text-secondary">Delivery</span><span id="cartShipping" class="small">Calculated at checkout</span></div>
+      <button class="btn btn-teal w-100" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= QUICK VIEW MODAL ================= -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--radius-lg);border:none;">
+      <div class="modal-body p-4">
+        <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="qv-media" id="qvMedia"><i class="bi bi-capsule"></i></div>
+          </div>
+          <div class="col-md-7">
+            <p class="product-cat" id="qvCat">Category</p>
+            <h3 class="display-font" id="qvName">Product Name</h3>
+            <div class="product-rating mb-2" id="qvRating"></div>
+            <h4 class="text-coral" id="qvPrice">$0</h4>
+            <p class="text-secondary" id="qvDesc">Description</p>
+            <div id="qvRxNote" class="rx-note mb-3 d-none"><i class="bi bi-prescription2"></i>Prescription required — upload at checkout.</div>
+            <div class="d-flex align-items-center gap-3 my-3">
+              <div class="qty-selector">
+                <button type="button" id="qvMinus">−</button>
+                <span id="qvQty">1</span>
+                <button type="button" id="qvPlus">+</button>
+              </div>
+              <button class="btn btn-teal flex-grow-1" id="qvAddBtn"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+            </div>
+            <div class="d-flex flex-wrap gap-3 small text-secondary">
+              <span><i class="bi bi-truck me-1"></i>Free delivery over $499</span>
+              <span><i class="bi bi-patch-check me-1"></i>100% genuine</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= UPLOAD PRESCRIPTION MODAL ================= -->
+<div class="modal fade" id="uploadRxModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:var(--radius-lg);border:none;">
+      <div class="modal-body p-4">
+        <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+        <p class="eyebrow">Prescription Order</p>
+        <h4 class="display-font mb-3">Upload your prescription</h4>
+        <label class="upload-drop d-block" id="uploadDropZone">
+          <i class="bi bi-cloud-arrow-up d-block mb-2"></i>
+          <span class="fw-semibold" id="uploadLabel">Click to choose a photo or PDF</span>
+          <div class="small mt-1">JPG, PNG or PDF · Max 10MB</div>
+          <input type="file" accept="image/*,.pdf" class="d-none" id="rxFileInput">
+        </label>
+        <div class="small text-secondary mt-3"><i class="bi bi-shield-check me-1"></i>Your prescription is reviewed only by our licensed pharmacists.</div>
+        <button class="btn btn-teal w-100 mt-3" id="submitRxBtn">Submit Prescription</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT PAGE ================= -->
+<div class="checkout-page" id="checkoutPage" aria-hidden="true">
+  <div class="checkout-top"><div class="container d-flex justify-content-between align-items-center"><a href="#" class="checkout-brand"><i class="bi bi-heart-pulse-fill text-coral"></i>CuraCare <span class="fw-light">Checkout</span></a><button type="button" class="checkout-back" id="closeCheckout"><i class="bi bi-arrow-left me-1"></i>Back to cart</button></div></div>
+  <main class="checkout-main">
+    <div class="container" id="checkoutFormView">
+      <div class="mb-4"><p class="eyebrow mb-1">Secure checkout</p><h1 class="fs-2 mb-1">Complete your order</h1><p class="text-secondary small mb-0">Enter your delivery and payment details below.</p></div>
+      <form id="checkoutForm" class="checkout-form" novalidate><div class="row g-4 align-items-stretch">
+        <div class="col-lg-4"><section class="checkout-panel"><h2 class="checkout-panel-title"><i class="bi bi-geo-alt"></i>Delivery details</h2><div class="row g-3">
+          <div class="col-sm-6"><label class="form-label" for="firstName">First name</label><input class="form-control" id="firstName" autocomplete="given-name" required><div class="invalid-feedback">Enter first name.</div></div>
+          <div class="col-sm-6"><label class="form-label" for="lastName">Last name</label><input class="form-control" id="lastName" autocomplete="family-name" required><div class="invalid-feedback">Enter last name.</div></div>
+          <div class="col-12"><label class="form-label" for="checkoutEmail">Email address</label><input type="email" class="form-control" id="checkoutEmail" autocomplete="email" required><div class="invalid-feedback">Enter a valid email.</div></div>
+          <div class="col-12"><label class="form-label" for="checkoutPhone">Phone number</label><input type="tel" class="form-control" id="checkoutPhone" autocomplete="tel" pattern="[0-9 +()-]{8,18}" required><div class="invalid-feedback">Enter a valid phone number.</div></div>
+          <div class="col-12"><label class="form-label" for="address">Street address</label><input class="form-control" id="address" autocomplete="street-address" required><div class="invalid-feedback">Enter delivery address.</div></div>
+          <div class="col-sm-7"><label class="form-label" for="city">City</label><input class="form-control" id="city" autocomplete="address-level2" required><div class="invalid-feedback">Enter city.</div></div>
+          <div class="col-sm-5"><label class="form-label" for="zipCode">ZIP / PIN code</label><input class="form-control" id="zipCode" autocomplete="postal-code" pattern="[0-9A-Za-z -]{4,10}" required><div class="invalid-feedback">Enter valid code.</div></div>
+          <div class="col-12"><label class="form-label" for="stateName">State</label><input class="form-control" id="stateName" autocomplete="address-level1" required><div class="invalid-feedback">Enter state.</div></div>
+        </div></section></div>
+        <div class="col-lg-4"><section class="checkout-panel"><h2 class="checkout-panel-title"><i class="bi bi-bag-check"></i>Your products</h2><div id="checkoutItems"></div><div class="checkout-summary"><div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong id="checkoutSubtotal">$0</strong></div><div class="d-flex justify-content-between mb-2"><span>Delivery</span><strong id="checkoutDelivery">$0</strong></div><div class="d-flex justify-content-between border-top pt-2 fs-6"><span>Total</span><strong class="text-coral" id="checkoutTotal">$0</strong></div></div></section></div>
+        <div class="col-lg-4 checkout-payment-col"><section class="checkout-panel"><h2 class="checkout-panel-title"><i class="bi bi-credit-card"></i>Card details</h2>
+          <div class="checkout-card-preview"><div class="d-flex justify-content-between"><i class="bi bi-credit-card-2-front fs-4"></i><span class="small">CuraCare Secure</span></div><div class="checkout-card-number" id="cardPreviewNumber">•••• •••• •••• ••••</div><div class="d-flex justify-content-between small"><span id="cardPreviewName">CARD HOLDER</span><span id="cardPreviewExpiry">MM/YY</span></div></div>
+          <div class="row g-3"><div class="col-12"><label class="form-label" for="cardName">Name on card</label><input class="form-control" id="cardName" autocomplete="cc-name" required><div class="invalid-feedback">Enter card holder name.</div></div><div class="col-12"><label class="form-label" for="cardNumber">Card number</label><input inputmode="numeric" class="form-control" id="cardNumber" autocomplete="cc-number" maxlength="19" pattern="[0-9 ]{19}" placeholder="1234 5678 9012 3456" required><div class="invalid-feedback">Enter a 16-digit card number.</div></div><div class="col-7"><label class="form-label" for="cardExpiry">Expiry</label><input inputmode="numeric" class="form-control" id="cardExpiry" autocomplete="cc-exp" maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="MM/YY" required><div class="invalid-feedback">Use MM/YY.</div></div><div class="col-5"><label class="form-label" for="cardCvv">CVV</label><input type="password" inputmode="numeric" class="form-control" id="cardCvv" autocomplete="cc-csc" maxlength="4" pattern="[0-9]{3,4}" placeholder="•••" required><div class="invalid-feedback">Enter CVV.</div></div></div>
+          <button class="btn btn-coral w-100 mt-4" type="submit"><i class="bi bi-lock-fill me-1"></i>Confirm Order</button><div class="secure-note"><i class="bi bi-shield-lock-fill text-success"></i><span>Your payment details are encrypted and securely processed.</span></div>
+        </section></div>
+      </div></form>
+    </div>
+    <div class="container d-none" id="orderSuccess"><div class="order-success"><div class="order-success-icon"><i class="bi bi-check-lg"></i></div><p class="eyebrow">Payment successful</p><h1 class="fs-2">Your order is confirmed!</h1><p class="text-secondary">Thank you, <strong id="successCustomer"></strong>. Confirmation has been sent to <strong id="successEmail"></strong>.</p><div class="checkout-summary text-start my-4"><div class="d-flex justify-content-between"><span>Order number</span><strong id="successOrderNo"></strong></div><div class="d-flex justify-content-between mt-2"><span>Amount paid</span><strong id="successTotal"></strong></div></div><button class="btn btn-teal px-5" type="button" id="continueShopping">Continue Shopping</button></div></div>
+  </main>
+</div>
+
+<!-- ================= LOGIN / REGISTER MODAL ================= -->
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4 p-md-5">
+        <button type="button" class="btn-close float-end" data-bs-dismiss="modal"></button>
+        <div class="auth-icon-header" id="authIconHeader"><i class="bi bi-person-fill"></i></div>
+        <h4 class="display-font mb-1" id="authHeading">Welcome back</h4>
+        <p class="text-secondary small mb-3" id="authSubheading">Log in to track orders and manage prescriptions.</p>
+
+        <div class="auth-tabs">
+          <div class="auth-tab-indicator" id="authTabIndicator"></div>
+          <button class="auth-tab-btn active" id="tabLoginBtn" data-tab="login">Login</button>
+          <button class="auth-tab-btn" id="tabRegisterBtn" data-tab="register">Register</button>
+        </div>
+
+        <div class="auth-panels">
+          <form class="auth-panel" id="loginPanel">
+            <div class="mb-3">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control" placeholder="you@email.com" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe">
+                <label class="form-check-label small text-secondary" for="rememberMe">Remember me</label>
+              </div>
+              <a href="#" class="small text-secondary">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 mb-3">Login</button>
+            <p class="text-center small text-secondary mb-0">New to CuraCare? <span class="auth-switch-link" data-tab="register">Create an account</span></p>
+          </form>
+
+          <form class="auth-panel d-none" id="registerPanel">
+            <div class="mb-3">
+              <label class="form-label">Full name</label>
+              <input type="text" class="form-control" placeholder="Your full name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email address</label>
+              <input type="email" class="form-control" placeholder="you@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone number</label>
+              <input type="tel" class="form-control" placeholder="+91 00000 00000" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn btn-teal w-100 mb-3">Create Account</button>
+            <p class="text-center small text-secondary mb-0">Already have an account? <span class="auth-switch-link" data-tab="login">Login</span></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-cart" id="cartToast"><i class="bi bi-check-circle-fill"></i><span id="toastMsg">Added to cart</span></div>
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* ================= PRODUCT DATA ================= */
+const PRODUCTS = [
+  {id:1,name:"Paracetamol 650mg Tablets",cat:"painrelief",price:40,old:null,rating:4.6,reviews:412,icon:"bi-capsule",tile:["#e7f2f0","#bcdbd3"],tag:"Bestseller",rx:false,desc:"Fast-acting relief from fever and mild to moderate pain. Strip of 15 tablets."},
+  {id:2,name:"Antacid Tablets",cat:"painrelief",price:45,old:null,rating:4.4,reviews:189,icon:"bi-capsule-pill",tile:["#f0eee2","#d9d2ae"],tag:null,rx:false,desc:"Quick relief from acidity, heartburn and indigestion. Strip of 10 tablets."},
+  {id:3,name:"ORS Rehydration Sachets (Pack of 5)",cat:"painrelief",price:60,old:null,rating:4.7,reviews:132,icon:"bi-droplet",tile:["#e3f0f7","#a9d0e2"],tag:null,rx:false,desc:"WHO-formula oral rehydration salts to restore fluids and electrolytes."},
+  {id:4,name:"Herbal Cough Syrup 100ml",cat:"painrelief",price:145,old:170,rating:4.5,reviews:98,icon:"bi-cup-straw",tile:["#eef2df","#c9d99f"],tag:"Sale",rx:false,desc:"Ayurvedic cough syrup with tulsi and honey for dry and wet cough relief."},
+  {id:5,name:"Multivitamin Capsules (30s)",cat:"vitamins",price:349,old:399,rating:4.7,reviews:265,icon:"bi-capsule",tile:["#fbeecb","#f0c46a"],tag:"Sale",rx:false,desc:"Daily multivitamin with essential minerals to support everyday energy and immunity."},
+  {id:6,name:"Vitamin C Effervescent Tablets",cat:"vitamins",price:299,old:null,rating:4.8,reviews:341,icon:"bi-basket",tile:["#fdf0d0","#f5cf6b"],tag:"Bestseller",rx:false,desc:"1000mg Vitamin C fizzy tablets for daily immunity support. Tube of 20."},
+  {id:7,name:"Vitamin D3 60K Sachets (4s)",cat:"vitamins",price:129,old:null,rating:4.6,reviews:154,icon:"bi-brightness-high",tile:["#fdf3d9","#f0dd93"],tag:null,rx:false,desc:"Weekly Vitamin D3 sachet to support bone health and immunity."},
+  {id:8,name:"Omega-3 Fish Oil Capsules",cat:"vitamins",price:599,old:679,rating:4.7,reviews:201,icon:"bi-droplet-half",tile:["#e6eef7","#aec4e0"],tag:"Sale",rx:false,desc:"1000mg omega-3 fatty acids to support heart and brain health. 60 capsules."},
+  {id:9,name:"Whey Protein Powder 1kg",cat:"vitamins",price:1899,old:2199,rating:4.8,reviews:87,icon:"bi-cup",tile:["#f2ede3","#dccbaa"],tag:"Sale",rx:false,desc:"25g protein per serving to support muscle recovery and daily nutrition."},
+  {id:10,name:"Antiseptic Liquid 200ml",cat:"personalcare",price:95,old:null,rating:4.5,reviews:176,icon:"bi-droplet",tile:["#e4f1e6","#a9d3b0"],tag:null,rx:false,desc:"Multipurpose antiseptic for first aid, cuts and household disinfection."},
+  {id:11,name:"Hand Sanitizer 500ml",cat:"personalcare",price:149,old:null,rating:4.6,reviews:298,icon:"bi-droplet-fill",tile:["#e3edf2","#a9c8d6"],tag:null,rx:false,desc:"70% alcohol-based sanitizer that kills 99.9% of germs. Pump bottle."},
+  {id:12,name:"N95 Face Masks (Pack of 5)",cat:"personalcare",price:249,old:299,rating:4.7,reviews:143,icon:"bi-shield-plus",tile:["#eef2ea","#c6d9bc"],tag:"Sale",rx:false,desc:"5-layer N95 protection masks with adjustable nose clip, pack of 5."},
+  {id:13,name:"Moisturising Body Lotion 200ml",cat:"personalcare",price:225,old:null,rating:4.5,reviews:112,icon:"bi-droplet-half",tile:["#f6ece7","#e6c4b6"],tag:null,rx:false,desc:"Dermatologically tested lotion for daily hydration, all skin types."},
+  {id:14,name:"Baby Diaper Rash Cream",cat:"babycare",price:189,old:null,rating:4.8,reviews:96,icon:"bi-shield-check",tile:["#fdf0e8","#f3c9a9"],tag:"Bestseller",rx:false,desc:"Gentle zinc-oxide cream to soothe and protect baby's delicate skin."},
+  {id:15,name:"Baby Gripe Water 130ml",cat:"babycare",price:99,old:null,rating:4.4,reviews:74,icon:"bi-droplet",tile:["#eaf3ea","#bcdcc0"],tag:null,rx:false,desc:"Trusted formula to relieve infant colic, gas and hiccups naturally."},
+  {id:16,name:"Baby Thermometer (Digital)",cat:"babycare",price:249,old:290,rating:4.6,reviews:63,icon:"bi-thermometer-half",tile:["#e6eef7","#b7cbe6"],tag:"Sale",rx:false,desc:"Fast, accurate digital thermometer designed for infants and toddlers."},
+  {id:17,name:"Digital Thermometer",cat:"devices",price:299,old:null,rating:4.7,reviews:187,icon:"bi-thermometer",tile:["#e6eef7","#a9c8d6"],tag:null,rx:false,desc:"Accurate fever reading in 60 seconds with a flexible tip and memory recall."},
+  {id:18,name:"Digital BP Monitor",cat:"devices",price:1899,old:2200,rating:4.8,reviews:154,icon:"bi-heart-pulse",tile:["#f6e6e6","#e6b3b3"],tag:"Sale",rx:false,desc:"Fully automatic upper-arm BP monitor with irregular heartbeat detection."},
+  {id:19,name:"Glucometer Kit",cat:"devices",price:999,old:null,rating:4.6,reviews:88,icon:"bi-clipboard2-pulse",tile:["#eee3d3","#cfa96f"],tag:"New",rx:false,desc:"Blood glucose monitoring kit with 10 strips and painless lancets included."},
+  {id:20,name:"First Aid Kit (32 pcs)",cat:"devices",price:499,old:null,rating:4.7,reviews:121,icon:"bi-bandaid",tile:["#f6e9e6","#e7bdb3"],tag:null,rx:false,desc:"Compact home first-aid kit with bandages, antiseptic wipes and essentials."},
+  {id:21,name:"Ayurvedic Immunity Tablets",cat:"ayurvedic",price:249,old:null,rating:4.6,reviews:132,icon:"bi-leaf",tile:["#e4f1e6","#a9d3b0"],tag:null,rx:false,desc:"Herbal blend of giloy, tulsi and ashwagandha to support daily immunity."},
+  {id:22,name:"Chyawanprash 500g",cat:"ayurvedic",price:265,old:299,rating:4.7,reviews:167,icon:"bi-basket2",tile:["#f3e6d8","#dcb98e"],tag:"Sale",rx:false,desc:"Traditional Ayurvedic formulation with 40+ herbs to build immunity."},
+  {id:23,name:"Amoxicillin 500mg Capsules",cat:"prescription",price:85,old:null,rating:4.5,reviews:54,icon:"bi-prescription2",tile:["#e3edf7","#a9c3e0"],tag:"Rx",rx:true,desc:"Antibiotic capsules for bacterial infections. Dispensed only against a valid prescription."},
+  {id:24,name:"Metformin 500mg Tablets",cat:"prescription",price:65,old:null,rating:4.4,reviews:61,icon:"bi-prescription",tile:["#e9e3f2","#c3b3dd"],tag:"Rx",rx:true,desc:"Blood sugar management tablets. Dispensed only against a valid prescription."},
+];
+
+const catLabels = {painrelief:"Pain Relief",vitamins:"Vitamins & Supplements",personalcare:"Personal Care",babycare:"Baby Care",devices:"Health Devices",ayurvedic:"Ayurvedic",prescription:"Prescription (Rx)"};
+
+/* ---- Illustrated product imagery (per-category, hand-crafted SVG — no external photos, no copyright/broken-link risk) ---- */
+const CATEGORY_SVG = {
+  painrelief: `<svg viewBox="0 0 120 120"><g fill="none" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"><rect x="20" y="42" width="80" height="30" rx="15" fill="#ffffff" stroke-opacity=".55"/></g><g fill="#ffffff" fill-opacity=".85"><circle cx="35" cy="57" r="8"/><circle cx="55" cy="57" r="8"/><circle cx="75" cy="57" r="8"/><circle cx="95" cy="57" r="8"/></g><g stroke="#00695c" stroke-width="1.4" stroke-dasharray="3 3" opacity=".7"><line x1="45" y1="45" x2="45" y2="69"/><line x1="65" y1="45" x2="65" y2="69"/><line x1="85" y1="45" x2="85" y2="69"/></g></svg>`,
+  vitamins: `<svg viewBox="0 0 120 120"><path d="M40 30 h40 a4 4 0 0 1 4 4 v10 h-48 v-10 a4 4 0 0 1 4 -4 z" fill="#ffffff" fill-opacity=".9"/><rect x="34" y="44" width="52" height="52" rx="8" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><rect x="34" y="60" width="52" height="20" fill="#00695c" fill-opacity=".18"/><ellipse cx="60" cy="16" rx="10" ry="6" fill="#ffffff" fill-opacity=".7"/></svg>`,
+  personalcare: `<svg viewBox="0 0 120 120"><rect x="46" y="18" width="16" height="14" rx="3" fill="#ffffff" fill-opacity=".85"/><path d="M40 32 h28 a6 6 0 0 1 6 6 v50 a8 8 0 0 1 -8 8 h-24 a8 8 0 0 1 -8 -8 v-50 a6 6 0 0 1 6 -6 z" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><circle cx="60" cy="68" r="12" fill="none" stroke="#00695c" stroke-width="2"/><path d="M60 60 v16 M52 68 h16" stroke="#00695c" stroke-width="2"/></svg>`,
+  babycare: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="66" rx="30" ry="34" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><path d="M40 44 q20 -18 40 0" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="70" r="10" fill="#ffffff" fill-opacity=".85"/><path d="M55 70 q5 6 10 0" stroke="#00695c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  devices: `<svg viewBox="0 0 120 120"><rect x="30" y="24" width="60" height="72" rx="10" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><rect x="40" y="36" width="40" height="26" rx="3" fill="#ffffff" fill-opacity=".85"/><path d="M46 74 h28 M46 82 h20" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"/><path d="M46 46 l6 8 l6 -14 l6 10 l6 -6" fill="none" stroke="#00695c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ayurvedic: `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="78" rx="28" ry="18" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><path d="M60 78 v-40" stroke="#00695c" stroke-width="2.5" stroke-linecap="round"/><path d="M60 40 q-16 -4 -20 -20 q18 0 22 16 z" fill="#ffffff" fill-opacity=".85"/><path d="M60 46 q16 -2 22 -16 q-16 -2 -22 12 z" fill="#ffffff" fill-opacity=".7"/></svg>`,
+  prescription: `<svg viewBox="0 0 120 120"><rect x="32" y="20" width="56" height="80" rx="8" fill="#ffffff" fill-opacity=".55" stroke="#00695c" stroke-width="2"/><path d="M44 40 h32 M44 50 h32 M44 60 h20" stroke="#00695c" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><circle cx="78" cy="82" r="14" fill="#ffffff" fill-opacity=".9"/><path d="M72 76 v12 M72 76 h6 a4 4 0 0 1 0 8 h-6 M76 84 l6 6" stroke="#00695c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+let state = {cat:"all", sort:"featured", search:"", visibleCount:8, cart:[], wishlist:[], loading:false};
+const BATCH_SIZE = 8;
+
+/* ================= FILTER / SORT ================= */
+function getFiltered(){
+  let list = PRODUCTS.filter(p=>{
+    const matchCat = state.cat === "all" || p.cat === state.cat;
+    const matchSearch = p.name.toLowerCase().includes(state.search.toLowerCase()) || catLabels[p.cat].toLowerCase().includes(state.search.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  if(state.sort === "low") list.sort((a,b)=>a.price-b.price);
+  if(state.sort === "high") list.sort((a,b)=>b.price-a.price);
+  if(state.sort === "rating") list.sort((a,b)=>b.rating-a.rating);
+  return list;
+}
+
+function starString(rating){
+  let full = Math.floor(rating);
+  let half = rating - full >= 0.5;
+  let str = '';
+  for(let i=0;i<full;i++) str += '<i class="bi bi-star-fill"></i>';
+  if(half) str += '<i class="bi bi-star-half"></i>';
+  for(let i=full+(half?1:0);i<5;i++) str += '<i class="bi bi-star"></i>';
+  return str;
+}
+
+/* ================= RENDER (append-aware for infinite scroll) ================= */
+function renderProducts(reset=true){
+  const grid = document.getElementById('productGrid');
+  const filtered = getFiltered();
+  const visible = filtered.slice(0, state.visibleCount);
+  const prevCount = reset ? 0 : grid.children.length;
+  const newItems = visible.slice(prevCount);
+
+  document.getElementById('resultCount').textContent = `${filtered.length} product${filtered.length!==1?'s':''}`;
+  document.getElementById('noResultsMsg').classList.toggle('d-none', filtered.length !== 0);
+  document.getElementById('scrollEndMsg').classList.toggle('d-none', !(filtered.length>0 && visible.length >= filtered.length));
+
+  if(reset){ grid.innerHTML = ''; }
+
+  const html = newItems.map(p=>{
+    const isWished = state.wishlist.includes(p.id);
+    return `
+    <div class="col-6 col-lg-3 product-item">
+      <div class="product-card">
+        <div class="product-media" style="--tile-a:${p.tile[0]};--tile-b:${p.tile[1]};">
+          ${p.rx ? `<span class="rx-tag"><i class="bi bi-prescription2"></i>Rx</span>` : (p.tag ? `<span class="product-tag">${p.tag}</span>` : '')}
+          <button class="wish-btn ${isWished?'active':''}" data-id="${p.id}" aria-label="Wishlist">
+            <i class="bi ${isWished?'bi-heart-fill':'bi-heart'}"></i>
+          </button>
+          ${CATEGORY_SVG[p.cat] || `<i class="bi ${p.icon}"></i>`}
+          <button class="quick-btn" data-id="${p.id}" data-action="quickview">Quick View</button>
+        </div>
+        <div class="product-body">
+          <p class="product-cat">${catLabels[p.cat]}</p>
+          <h3 class="product-name">${p.name}</h3>
+          <div class="product-rating">${starString(p.rating)} <span class="muted">(${p.reviews})</span></div>
+          <div class="product-foot">
+            <div class="product-price">${p.old ? `<span class="old">$${p.old}</span>`:''}$${p.price}</div>
+            <button class="add-btn" data-id="${p.id}" data-action="add" aria-label="Add to cart"><i class="bi bi-plus-lg"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.insertAdjacentHTML('beforeend', html);
+
+  const newNodes = Array.from(grid.querySelectorAll('.product-item')).slice(prevCount);
+  gsap.fromTo(newNodes, {opacity:0, y:24}, {opacity:1, y:0, duration:.5, stagger:.06, ease:"power2.out"});
+}
+
+/* ================= INFINITE SCROLL ================= */
+const sentinel = document.getElementById('scrollSentinel');
+const loaderRow = document.getElementById('scrollLoader');
+
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) tryLoadMore();
+  });
+}, {rootMargin: '250px'});
+io.observe(sentinel);
+
+function tryLoadMore(){
+  const filtered = getFiltered();
+  if(state.loading) return;
+  if(state.visibleCount >= filtered.length) return;
+  state.loading = true;
+  loaderRow.classList.remove('d-none');
+  setTimeout(()=>{
+    state.visibleCount += BATCH_SIZE;
+    renderProducts(false);
+    loaderRow.classList.add('d-none');
+    state.loading = false;
+  }, 500);
+}
+
+function resetAndRender(){
+  state.visibleCount = BATCH_SIZE;
+  renderProducts(true);
+}
+
+/* ================= CART LOGIC ================= */
+function addToCart(id, qty=1){
+  const existing = state.cart.find(c=>c.id===id);
+  if(existing){ existing.qty += qty; } else { state.cart.push({id, qty}); }
+  updateCartUI();
+  const p = PRODUCTS.find(x=>x.id===id);
+  showToast(`${p.name} added to cart`);
+  const cartBtn = document.querySelector('[data-bs-target="#cartCanvas"]');
+  gsap.fromTo(cartBtn, {scale:1}, {scale:1.22, duration:.18, yoyo:true, repeat:1, ease:"power1.inOut"});
+}
+function removeFromCart(id){ state.cart = state.cart.filter(c=>c.id!==id); updateCartUI(); }
+function changeQty(id, delta){
+  const item = state.cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){ removeFromCart(id); return; }
+  updateCartUI();
+}
+function cartTotal(){
+  return state.cart.reduce((sum,c)=>{ const p = PRODUCTS.find(x=>x.id===c.id); return sum + (p ? p.price*c.qty : 0); },0);
+}
+function updateCartUI(){
+  const wrap = document.getElementById('cartItemsWrap');
+  const emptyState = document.getElementById('cartEmptyState');
+  const totalCount = state.cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = totalCount;
+
+  const hasRx = state.cart.some(c=>{ const p = PRODUCTS.find(x=>x.id===c.id); return p && p.rx; });
+  document.getElementById('cartRxNote').classList.toggle('d-none', !hasRx);
+
+  if(state.cart.length === 0){
+    wrap.innerHTML = '';
+    emptyState.classList.remove('d-none');
+  } else {
+    emptyState.classList.add('d-none');
+    wrap.innerHTML = state.cart.map(c=>{
+      const p = PRODUCTS.find(x=>x.id===c.id);
+      if(!p) return '';
+      return `
+      <div class="cart-item">
+        <div class="cart-thumb" style="background:linear-gradient(160deg,${p.tile[0]},${p.tile[1]});">${CATEGORY_SVG[p.cat] ? CATEGORY_SVG[p.cat].replace('viewBox="0 0 120 120"','viewBox="0 0 120 120" width="70%" height="70%"') : `<i class="bi ${p.icon}"></i>`}</div>
+        <div class="flex-grow-1">
+          <div class="d-flex justify-content-between">
+            <span class="fw-semibold small">${p.name}${p.rx?' <i class=\"bi bi-prescription2 text-coral\"></i>':''}</span>
+            <button class="cart-remove" data-id="${p.id}" data-action="remove"><i class="bi bi-x-lg"></i></button>
+          </div>
+          <div class="text-secondary small mb-2">$${p.price} each</div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="qty-control">
+              <button data-id="${p.id}" data-action="dec">−</button>
+              <span>${c.qty}</span>
+              <button data-id="${p.id}" data-action="inc">+</button>
+            </div>
+            <strong class="small">$${p.price*c.qty}</strong>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('cartSubtotal').textContent = `$${cartTotal()}`;
+  document.getElementById('headerCartTotal').textContent = `$${cartTotal().toLocaleString('en-IN')}.00`;
+}
+
+/* ================= WISHLIST ================= */
+function toggleWishlist(id){
+  if(state.wishlist.includes(id)){ state.wishlist = state.wishlist.filter(w=>w!==id); }
+  else { state.wishlist.push(id); showToast('Added to wishlist'); }
+  document.getElementById('wishCount').textContent = state.wishlist.length;
+  resetAndRender();
+}
+
+/* ================= TOAST ================= */
+let toastTimer;
+function showToast(msg){
+  const toast = document.getElementById('cartToast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+}
+
+/* ================= QUICK VIEW ================= */
+let qvState = {id:null, qty:1};
+function openQuickView(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  qvState = {id, qty:1};
+  document.getElementById('qvMedia').style.background = `linear-gradient(160deg,${p.tile[0]},${p.tile[1]})`;
+  document.getElementById('qvMedia').innerHTML = CATEGORY_SVG[p.cat] || `<i class="bi ${p.icon}"></i>`;
+  document.getElementById('qvCat').textContent = catLabels[p.cat];
+  document.getElementById('qvName').textContent = p.name;
+  document.getElementById('qvRating').innerHTML = `${starString(p.rating)} <span class="muted">(${p.reviews} reviews)</span>`;
+  document.getElementById('qvPrice').textContent = `$${p.price}`;
+  document.getElementById('qvDesc').textContent = p.desc;
+  document.getElementById('qvRxNote').classList.toggle('d-none', !p.rx);
+  document.getElementById('qvQty').textContent = 1;
+  new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+}
+
+/* ================= EVENT DELEGATION ================= */
+document.getElementById('productGrid').addEventListener('click', e=>{
+  const btn = e.target.closest('[data-action]');
+  if(btn){
+    const id = parseInt(btn.dataset.id);
+    if(btn.dataset.action === 'add') addToCart(id,1);
+    if(btn.dataset.action === 'quickview') openQuickView(id);
+  }
+  const wishBtn = e.target.closest('.wish-btn');
+  if(wishBtn) toggleWishlist(parseInt(wishBtn.dataset.id));
+});
+
+document.getElementById('cartItemsWrap').addEventListener('click', e=>{
+  const btn = e.target.closest('[data-action]');
+  if(!btn) return;
+  const id = parseInt(btn.dataset.id);
+  if(btn.dataset.action === 'remove') removeFromCart(id);
+  if(btn.dataset.action === 'inc') changeQty(id,1);
+  if(btn.dataset.action === 'dec') changeQty(id,-1);
+});
+
+document.getElementById('qvPlus').addEventListener('click', ()=>{ qvState.qty++; document.getElementById('qvQty').textContent = qvState.qty; });
+document.getElementById('qvMinus').addEventListener('click', ()=>{ if(qvState.qty>1) qvState.qty--; document.getElementById('qvQty').textContent = qvState.qty; });
+document.getElementById('qvAddBtn').addEventListener('click', ()=>{
+  addToCart(qvState.id, qvState.qty);
+  bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+});
+
+document.getElementById('wishNavBtn').addEventListener('click', ()=>{
+  const wishedOnly = PRODUCTS.filter(p=>state.wishlist.includes(p.id));
+  if(wishedOnly.length===0){ showToast('Your wishlist is empty'); return; }
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+});
+
+document.querySelectorAll('.cat-pill').forEach(pill=>{
+  pill.addEventListener('click', ()=>{
+    document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+    pill.classList.add('active');
+    state.cat = pill.dataset.cat;
+    resetAndRender();
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', e=>{
+  state.sort = e.target.value;
+  resetAndRender();
+});
+
+/* ---- search (nav desktop, nav mobile, hero) all wired together ---- */
+const searchInputs = document.querySelectorAll('.search-input');
+function syncSearch(value){
+  state.search = value;
+  searchInputs.forEach(inp=>{ if(inp.value !== value) inp.value = value; });
+  resetAndRender();
+}
+searchInputs.forEach(inp=>{
+  inp.addEventListener('input', e=> syncSearch(e.target.value));
+});
+document.getElementById('heroSearchBtn').addEventListener('click', ()=>{
+  syncSearch(document.getElementById('heroSearchInput').value);
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('headerSearchBtn').addEventListener('click', ()=>{
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+});
+searchInputs.forEach(inp=>{
+  inp.addEventListener('keydown', e=>{
+    if(e.key === 'Enter'){ document.getElementById('shop').scrollIntoView({behavior:'smooth'}); }
+  });
+});
+document.getElementById('heroSearchInput').addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    syncSearch(e.target.value);
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }
+});
+
+/* ---- checkout ---- */
+const checkoutPage = document.getElementById('checkoutPage');
+const checkoutForm = document.getElementById('checkoutForm');
+let checkoutGrandTotal = 0;
+
+function renderCheckout(){
+  const subtotal = cartTotal();
+  const delivery = subtotal >= 499 ? 0 : 49;
+  checkoutGrandTotal = subtotal + delivery;
+  document.getElementById('checkoutItems').innerHTML = state.cart.map(c=>{
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    if(!p) return '';
+    return `<div class="checkout-product"><div class="checkout-product-thumb" style="background:linear-gradient(160deg,${p.tile[0]},${p.tile[1]})">${CATEGORY_SVG[p.cat]}</div><div class="flex-grow-1"><div class="fw-semibold small">${p.name}</div><div class="text-secondary" style="font-size:.75rem">Qty: ${c.qty} · $${p.price} each</div></div><strong class="small">$${p.price*c.qty}</strong></div>`;
+  }).join('');
+  document.getElementById('checkoutSubtotal').textContent = `$${subtotal}`;
+  document.getElementById('checkoutDelivery').textContent = delivery ? `$${delivery}` : 'Free';
+  document.getElementById('checkoutTotal').textContent = `$${checkoutGrandTotal}`;
+}
+function setCheckoutOpen(open){
+  checkoutPage.classList.toggle('show',open);
+  checkoutPage.setAttribute('aria-hidden',String(!open));
+  document.body.classList.toggle('checkout-open',open);
+  if(open) checkoutPage.scrollTop=0;
+}
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(state.cart.length===0){ showToast('Your cart is empty'); return; }
+  renderCheckout();
+  bootstrap.Offcanvas.getInstance(document.getElementById('cartCanvas'))?.hide();
+  document.getElementById('checkoutFormView').classList.remove('d-none');
+  document.getElementById('orderSuccess').classList.add('d-none');
+  setTimeout(()=>setCheckoutOpen(true),180);
+});
+document.getElementById('closeCheckout').addEventListener('click',()=>setCheckoutOpen(false));
+document.getElementById('continueShopping').addEventListener('click',()=>{ setCheckoutOpen(false); document.getElementById('shop').scrollIntoView({behavior:'smooth'}); });
+
+const cardNumber = document.getElementById('cardNumber');
+const cardExpiry = document.getElementById('cardExpiry');
+cardNumber.addEventListener('input',e=>{ const digits=e.target.value.replace(/\D/g,'').slice(0,16); e.target.value=digits.replace(/(.{4})/g,'$1 ').trim(); document.getElementById('cardPreviewNumber').textContent=e.target.value||'•••• •••• •••• ••••'; });
+cardExpiry.addEventListener('input',e=>{ const digits=e.target.value.replace(/\D/g,'').slice(0,4); e.target.value=digits.length>2?digits.slice(0,2)+'/'+digits.slice(2):digits; document.getElementById('cardPreviewExpiry').textContent=e.target.value||'MM/YY'; });
+document.getElementById('cardCvv').addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,4));
+document.getElementById('cardName').addEventListener('input',e=>document.getElementById('cardPreviewName').textContent=e.target.value.toUpperCase()||'CARD HOLDER');
+
+checkoutForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  checkoutForm.classList.add('was-validated');
+  if(!checkoutForm.checkValidity()){
+    checkoutForm.querySelector(':invalid')?.focus();
+    checkoutForm.querySelector(':invalid')?.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  document.getElementById('successCustomer').textContent = document.getElementById('firstName').value;
+  document.getElementById('successEmail').textContent = document.getElementById('checkoutEmail').value;
+  document.getElementById('successTotal').textContent = `$${checkoutGrandTotal}`;
+  document.getElementById('successOrderNo').textContent = `CC${Date.now().toString().slice(-8)}`;
+  document.getElementById('checkoutFormView').classList.add('d-none');
+  document.getElementById('orderSuccess').classList.remove('d-none');
+  state.cart=[]; updateCartUI(); checkoutPage.scrollTop=0;
+  checkoutForm.reset(); checkoutForm.classList.remove('was-validated');
+});
+
+/* ---- newsletter ---- */
+document.getElementById('newsletterForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  document.getElementById('newsletterMsg').textContent = "You're on the list! Check your inbox for 10% off.";
+  e.target.reset();
+});
+
+/* ---- upload prescription (UI only) ---- */
+document.getElementById('rxFileInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  document.getElementById('uploadLabel').textContent = file ? file.name : 'Click to choose a photo or PDF';
+});
+document.getElementById('submitRxBtn').addEventListener('click', ()=>{
+  showToast('Prescription submitted for verification');
+  bootstrap.Modal.getInstance(document.getElementById('uploadRxModal'))?.hide();
+  document.getElementById('uploadLabel').textContent = 'Click to choose a photo or PDF';
+  document.getElementById('rxFileInput').value = '';
+});
+
+/* ================= AUTH MODAL (animated login/register) ================= */
+const authState = {tab:'login'};
+const loginPanel = document.getElementById('loginPanel');
+const registerPanel = document.getElementById('registerPanel');
+const tabIndicator = document.getElementById('authTabIndicator');
+const tabLoginBtn = document.getElementById('tabLoginBtn');
+const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+const authHeading = document.getElementById('authHeading');
+const authSubheading = document.getElementById('authSubheading');
+const authIconHeader = document.getElementById('authIconHeader');
+
+function switchAuthTab(tab){
+  if(tab === authState.tab) return;
+  authState.tab = tab;
+  const toShow = tab === 'login' ? loginPanel : registerPanel;
+  const toHide = tab === 'login' ? registerPanel : loginPanel;
+  const dir = tab === 'login' ? -1 : 1;
+
+  tabLoginBtn.classList.toggle('active', tab==='login');
+  tabRegisterBtn.classList.toggle('active', tab==='register');
+  gsap.to(tabIndicator, {x: tab==='login' ? 0 : '100%', duration:.35, ease:"power2.inOut"});
+
+  authHeading.textContent = tab === 'login' ? 'Welcome back' : 'Create your account';
+  authSubheading.textContent = tab === 'login' ? 'Log in to track orders and manage prescriptions.' : 'Join CuraCare for faster checkout and order tracking.';
+  gsap.fromTo(authIconHeader, {rotate:-15, scale:.7}, {rotate:0, scale:1, duration:.4, ease:"back.out(2)"});
+  authIconHeader.innerHTML = tab === 'login' ? '<i class="bi bi-person-fill"></i>' : '<i class="bi bi-person-plus-fill"></i>';
+
+  const tl = gsap.timeline();
+  tl.to(toHide, {opacity:0, x: dir*-30, duration:.22, ease:"power2.in", onComplete:()=>{
+      toHide.classList.add('d-none');
+      toShow.classList.remove('d-none');
+      gsap.set(toShow, {opacity:0, x: dir*30});
+    }})
+    .to(toShow, {opacity:1, x:0, duration:.32, ease:"power2.out"});
+}
+tabLoginBtn.addEventListener('click', ()=>switchAuthTab('login'));
+tabRegisterBtn.addEventListener('click', ()=>switchAuthTab('register'));
+document.querySelectorAll('.auth-switch-link').forEach(el=>{
+  el.addEventListener('click', ()=>switchAuthTab(el.dataset.tab));
+});
+document.getElementById('authModal').addEventListener('show.bs.modal', ()=>{
+  gsap.fromTo('#authModal .modal-content', {y:24, opacity:0, scale:.97}, {y:0, opacity:1, scale:1, duration:.4, ease:"power2.out"});
+});
+loginPanel.addEventListener('submit', e=>{
+  e.preventDefault();
+  showToast('Logged in successfully (demo)');
+  bootstrap.Modal.getInstance(document.getElementById('authModal'))?.hide();
+});
+registerPanel.addEventListener('submit', e=>{
+  e.preventDefault();
+  showToast('Account created successfully (demo)');
+  switchAuthTab('login');
+});
+
+/* ================= HEADER: OFFSET SYNC, COMPACT MODE, CATEGORY NAV ================= */
+const siteHeader = document.getElementById('mainNav');
+const heroEl = document.querySelector('.hero');
+
+function syncHeaderOffset(){
+  const h = siteHeader.offsetHeight;
+  document.documentElement.style.setProperty('--header-offset', h + 'px');
+}
+function syncHeroPadding(){
+  const h = siteHeader.offsetHeight;
+  heroEl.style.paddingTop = (h + 48) + 'px';
+}
+syncHeaderOffset();
+syncHeroPadding();
+window.addEventListener('load', ()=>{ syncHeaderOffset(); syncHeroPadding(); });
+window.addEventListener('resize', ()=>{ syncHeaderOffset(); syncHeroPadding(); });
+document.getElementById('navMenu').addEventListener('shown.bs.collapse', syncHeaderOffset);
+document.getElementById('navMenu').addEventListener('hidden.bs.collapse', syncHeaderOffset);
+
+function goToCategory(cat, e){
+  if(e) e.preventDefault();
+  state.cat = cat;
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.toggle('active', b.dataset.cat === cat));
+  document.querySelectorAll('.cat-nav-link[data-cat]').forEach(l=>l.classList.toggle('active', l.dataset.cat === cat));
+  resetAndRender();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  const collapseEl = document.getElementById('navMenu');
+  bootstrap.Collapse.getInstance(collapseEl)?.hide();
+}
+document.querySelectorAll('.cat-nav-link[data-cat]').forEach(link=>{
+  link.addEventListener('click', e => goToCategory(link.dataset.cat, e));
+});
+document.getElementById('headerCatSelect').addEventListener('change', e=>{
+  goToCategory(e.target.value);
+});
+
+/* ================= NAV SCROLL STATE ================= */
+window.addEventListener('scroll', ()=>{
+  siteHeader.classList.toggle('scrolled', window.scrollY > 20);
+  siteHeader.classList.toggle('compact', window.scrollY > 80);
+  syncHeaderOffset();
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+});
+document.getElementById('backToTop').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ================= GSAP ANIMATIONS ================= */
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.timeline({defaults:{ease:"power2.out"}})
+  .fromTo('.topbar', {y:-20, opacity:0}, {y:0, opacity:1, duration:.4})
+  .fromTo('.main-header', {y:-16, opacity:0}, {y:0, opacity:1, duration:.45}, "-=.2")
+  .fromTo('.cat-nav', {y:-10, opacity:0}, {y:0, opacity:1, duration:.4}, "-=.2");
+
+const heroTl = gsap.timeline({defaults:{ease:"power3.out"}});
+heroTl
+  .fromTo('#heroEyebrow', {opacity:0,y:10}, {opacity:1, y:0, duration:.6}, 0.1)
+  .fromTo('#heroTitle', {opacity:0,y:30}, {opacity:1,y:0,duration:.8}, 0.2)
+  .fromTo('#heroLede', {opacity:0,y:20}, {opacity:1,y:0,duration:.7}, 0.4)
+  .fromTo('#heroSearchBox', {opacity:0,y:20}, {opacity:1,y:0,duration:.7}, 0.55)
+  .fromTo('#heroStats', {opacity:0,y:20}, {opacity:1,y:0,duration:.7}, 0.7)
+  .fromTo('#floatCard1', {opacity:0, x:-20}, {opacity:1, x:0, duration:.6}, 0.5)
+  .fromTo('#floatCard2', {opacity:0, x:20}, {opacity:1, x:0, duration:.6}, 0.65)
+  .fromTo('#floatCard3', {opacity:0, x:-20}, {opacity:1, x:0, duration:.6}, 0.8)
+  .fromTo('#rxBadge', {opacity:0, scale:.6}, {opacity:1, scale:1, duration:.6, ease:"back.out(1.6)"}, 0.9);
+
+gsap.to('#floatCard1', {y:-8, duration:2.2, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.2});
+gsap.to('#floatCard2', {y:8, duration:2.6, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.4});
+gsap.to('#floatCard3', {y:-6, duration:2.4, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.6});
+gsap.to('#rxBadge', {y:-10, duration:2.6, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.4});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  if(['heroEyebrow','heroTitle','heroLede','heroSearchBox','heroStats'].includes(el.id)) return;
+  gsap.fromTo(el, {opacity:0, y:30}, {
+    opacity:1, y:0, duration:.7, ease:"power2.out",
+    scrollTrigger:{trigger:el, start:"top 88%"}
+  });
+});
+
+gsap.to('.video-badge', {scale:1.12, duration:1, ease:"sine.inOut", yoyo:true, repeat:-1});
+gsap.fromTo('.video-frame-wrap', {opacity:0, scale:.92, y:20}, {
+  opacity:1, scale:1, y:0, duration:.8, ease:"power2.out",
+  scrollTrigger:{trigger:'.video-frame-wrap', start:'top 85%'}
+});
+
+gsap.utils.toArray('.proc-item').forEach((el,i)=>{
+  gsap.fromTo(el, {opacity:0, y:24}, {opacity:1, y:0, duration:.6, delay:i*0.08, ease:"power2.out", scrollTrigger:{trigger:el, start:"top 90%"}});
+});
+gsap.utils.toArray('.testi-item').forEach((el,i)=>{
+  gsap.fromTo(el, {opacity:0, y:24}, {opacity:1, y:0, duration:.6, delay:i*0.1, ease:"power2.out", scrollTrigger:{trigger:el, start:"top 90%"}});
+});
+
+/* ================= INIT ================= */
+resetAndRender();
+updateCartUI();
+</script>
+</body>
+</html>
